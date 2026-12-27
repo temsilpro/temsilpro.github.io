@@ -11697,8 +11697,8 @@ window.__PRO14_BENEFIT_RESEARCH_REPORT__=Object.freeze({
     Object.keys(WA).forEach(key=>{const el=document.getElementById('support-rep-photo-'+key),photo=repPhoto(key);if(el&&photo){const img=el.querySelector('img');if(!img||img.getAttribute('src')!==photo)el.innerHTML=`<img src="${photo}" alt="${esc(WA[key].name)}" decoding="async">`;}});
   }
   function updateCounts(){
-    document.querySelectorAll('.support-rep-count').forEach(el=>el.innerHTML='<i></i>1 WhatsApp');
-    const badge=document.querySelector('#rep-center-team-head .rep-center-section-badge');if(badge)badge.textContent='1 WhatsApp';
+    document.querySelectorAll('.support-rep-count').forEach(el=>el.innerHTML='<i></i>'+(window.__tpN||1)+' WhatsApp');
+    const badge=document.querySelector('#rep-center-team-head .rep-center-section-badge');if(badge)badge.textContent=(window.__tpN||1)+' WhatsApp';
   }
   function fixWhatsApp(){syncContactObject();addMissingRepCards();hydrateAllPhotos();updateCounts();}
 
@@ -11851,8 +11851,8 @@ window.__PRO14_BENEFIT_RESEARCH_REPORT__=Object.freeze({
   const KEYS=['cem','baki','ozcan','ibrahim','mehmet','aykut'];
   function finish(){
     try{window.pro14FixAllRepresentativeWhatsApp?.()}catch(_){}
-    document.querySelectorAll('.support-rep-count').forEach(el=>el.innerHTML='<i></i>1 WhatsApp');
-    const badge=document.querySelector('#rep-center-team-head .rep-center-section-badge');if(badge)badge.textContent='1 WhatsApp';
+    document.querySelectorAll('.support-rep-count').forEach(el=>el.innerHTML='<i></i>'+(window.__tpN||1)+' WhatsApp');
+    const badge=document.querySelector('#rep-center-team-head .rep-center-section-badge');if(badge)badge.textContent=(window.__tpN||1)+' WhatsApp';
     const list=document.querySelector('#support-rep-panel .support-rep-list');
     if(list){
       KEYS.forEach(k=>{const card=list.querySelector('[onclick*="'+k+'"]');if(card){card.hidden=false;card.style.display='';card.removeAttribute('aria-hidden');}});
@@ -17066,7 +17066,7 @@ window.TemsilSystemAudit={run:health,actual,version:BUILD};
 (function(){
  'use strict';
  window.TEMSIL_FINAL_AUDIT=Object.freeze({
-   version:'V8.96',date:'27.12.2026',
+   version:'V8.97',date:'27.12.2026',
    cssLeakFixed:true,legacyMarkersConsolidated:true,legacyCalcV4Removed:true,legacySuperBordroV3Removed:true,retroOfficialPlanLocked:true,legacyHomeSingleSource:'V8.41',
    dailyWageDisplay:'bare-daily',seniorityDisplay:'separate',
    retroPlan:'2-installments-official',manualPayroll:'V8.82+',
@@ -17335,6 +17335,58 @@ setTimeout(dene,4000);
 #nav{left:0!important;right:auto!important;width:calc(100% - 14px)!important;margin:0 auto 7px!important}
 }
 </style>
+<style id="temsil-ozel-css">#tp-ozel{display:flex;align-items:center;gap:11px;width:100%;margin:0 0 12px;padding:12px 14px;border:1px solid #bcd9ee;border-radius:18px;background:linear-gradient(120deg,#e9f5ff,#e6fbf6);color:#0b2a45;text-align:left;font:inherit;cursor:pointer}
+#tp-ozel i{font-style:normal;font-size:22px}#tp-ozel span{flex:1;min-width:0}#tp-ozel b{display:block;font-size:14px}#tp-ozel small{display:block;font-size:12px;color:#456}#tp-ozel em{font-style:normal;font-weight:800;font-size:12px;color:#0b63c4;white-space:nowrap}
+#tp-ozel-w{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,18,34,.72)}
+#tp-ozel-w form{width:100%;max-width:380px;padding:20px;border-radius:22px;background:#fff;color:#0b2a45;font-size:14px;line-height:1.45}
+#tp-ozel-w form>b{font-size:19px}#tp-ozel-w p{margin:6px 0 14px;color:#456}
+#tp-ozel-w input{box-sizing:border-box;width:100%;min-height:52px;padding:0 14px;border:2px solid #b9cfe2;border-radius:14px;font-size:18px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0b2a45;background:#f7fbff}
+#tp-ozel-w button{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;font-size:16px;font-weight:800;background:#0b6fd6;color:#fff}#tp-ozel-w button:disabled{opacity:.6}#tp-ozel-w .v{background:#e9f0f6;color:#23415c}
+#tp-ozel-m{min-height:22px;margin-top:10px;font-weight:700}#tp-ozel-m.h{color:#b3261e}
+.support-rep-wa{color:#fff!important}
+</style>
+<script id="temsil-ozel-js">(function(){
+'use strict';
+const D='./ozel/',C='temsil-ozel',LS='temsil_ozel_v1';
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const kayit=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(_){return null}};
+const $=id=>document.getElementById(id);
+async function anahtar(kod,m){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(kod.toUpperCase().replace(/İ/g,'I').replace(/[^A-Z0-9]/g,'')),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(m.tuz),iterations:m.tur},k,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function coz(k,buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))}
+const al=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error('ag');return r};
+async function ac(kod,ilerleme){
+ const m=await(await al(D+'liste.json')).json(),k=await anahtar(kod,m);let kisi;
+ const kb=await(await al(D+'kisiler.bin')).arrayBuffer();
+ try{kisi=JSON.parse(new TextDecoder().decode(await coz(k,kb)))}catch(_){throw new Error('kod')}
+ await caches.delete(C);const c=await caches.open(C);let n=0;
+ for(const f of m.dosyalar){const p=await coz(k,await(await al(D+f.d)).arrayBuffer());await c.put(new URL('./assets/'+f.ad,location.href).href,new Response(p,{headers:{'Content-Type':'image/jpeg'}}));ilerleme(++n,m.dosyalar.length)}
+ localStorage.setItem(LS,JSON.stringify({kisi}));
+}
+function kisiler(){const v=kayit();if(!v)return;const K=v.kisi;window.__tpN=1+Object.keys(K).length;
+ try{Object.assign(SUPPORT_REP_CONTACTS,Object.fromEntries(Object.entries(K).map(([k,x])=>[k,{name:x.ad,phone:x.tel,hitap:x.hitap}])))}catch(_){}
+ const l=document.querySelector('#support-rep-panel .support-rep-list');if(l)for(const[k,x]of Object.entries(K)){if(l.querySelector('[data-ozel="'+k+'"]'))continue;
+  const b=document.createElement('button');b.type='button';b.className='support-rep-card'+(k==='cem'?' lead':'');b.dataset.ozel=k;b.onclick=()=>supportRepresentativeWhatsApp(k);
+  const f=(typeof REP_PROFILES!=='undefined'&&REP_PROFILES[k]&&REP_PROFILES[k].photo)||'';
+  b.innerHTML='<span class="support-rep-photo" id="support-rep-photo-'+k+'">'+(f?'<img src="'+f+'" alt="">':'')+'</span><span class="support-rep-copy"><b></b><small></small><em></em></span><span class="support-rep-wa">WhatsApp ›</span>';
+  b.querySelector('b').textContent=x.ad;b.querySelector('small').textContent=x.gorev;b.querySelector('em').textContent=x.no;k==='cem'?l.prepend(b):l.append(b)}
+ document.querySelectorAll('.support-rep-count').forEach(e=>{const t=window.__tpN+' WhatsApp';if(!e.textContent.includes(t))e.innerHTML='<i></i>'+t});
+}
+function kart(){if(kayit()){$('tp-ozel')?.remove();return}if($('tp-ozel'))return;const h=document.querySelector('.vau-hero');if(!h)return;
+ const d=document.createElement('button');d.id='tp-ozel';d.type='button';d.innerHTML='<i>🔓</i><span><b>Orijinal fotoğrafları aç</b><small>Temsilci grubundaki kodu bir kez gir</small></span><em>Kodu gir →</em>';d.onclick=()=>pencere();h.insertAdjacentElement('beforebegin',d)}
+function pencere(kod){if($('tp-ozel-w'))return;const w=document.createElement('div');w.id='tp-ozel-w';
+ w.innerHTML='<form><b>Grup kodunu gir</b><p>Kod temsilci WhatsApp grubunda. Bu telefonda bir kez girmen yeterli; fotoğraflar ve temsilci numaraları açılır.</p><input id="tp-ozel-k" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TEMSIL-XXXX-XXXX" aria-label="Grup kodu"><div id="tp-ozel-m" role="status"></div><button type="submit">Aç</button><button type="button" class="v">Vazgeç</button></form>';
+ document.body.append(w);const i=$('tp-ozel-k'),m=$('tp-ozel-m'),f=w.firstChild,g=f.querySelector('[type=submit]');w.querySelector('.v').onclick=()=>w.remove();
+ f.onsubmit=async e=>{e.preventDefault();g.disabled=true;m.className='';m.textContent='Kod kontrol ediliyor…';
+  try{await ac(i.value,(a,b)=>{m.textContent='Fotoğraflar açılıyor… '+a+'/'+b});m.textContent='Tamam, yenileniyor…';history.replaceState(null,'',location.pathname);location.reload()}
+  catch(x){g.disabled=false;m.className='h';m.textContent=x.message==='kod'?'Kod yanlış. Gruptaki kodu aynen yaz.':'Açılamadı. İnternetini kontrol edip tekrar dene.'}};
+ if(kod){i.value=kod;f.requestSubmit()}else i.focus()}
+window.temsilKod=pencere;
+function dongu(){kart();kisiler()}
+[300,1200,3000,6000].forEach(t=>setTimeout(dongu,t));setInterval(dongu,4000);
+const q=/[#&]kod=([\w-]+)/.exec(location.hash);if(q&&!kayit())setTimeout(()=>pencere(q[1]),1500);
+})();
+</script>
 </body>
 </html>
 
