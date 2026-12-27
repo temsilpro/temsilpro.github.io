@@ -38,9 +38,9 @@ public class MainActivity extends Activity {
     super.onCreate(b);
     w = new WebView(this); w.setBackgroundColor(0xFF052B55); setContentView(w);
     WebSettings s = w.getSettings();
-    s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setTextZoom(100);
+    s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setTextZoom(100); s.setMinimumFontSize(1); s.setMinimumLogicalFontSize(1);
     s.setAllowFileAccess(false); s.setSupportMultipleWindows(false); s.setJavaScriptCanOpenWindowsAutomatically(true);
-    s.setUserAgentString(s.getUserAgentString() + " TemsilProApp/8.95");
+    s.setUserAgentString(s.getUserAgentString() + " TemsilProApp/8.96");
     if (Build.VERSION.SDK_INT >= 24) ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest r) { return local(r); } });
     w.setWebViewClient(new WebViewClient() {
