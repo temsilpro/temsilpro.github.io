@@ -1,0 +1,35 @@
+name: apk
+on: { push: { branches: [android] } }
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - run: |
+          mkdir -p app/src/main/assets/www out
+          cp -r site/index.html site/guncel.json site/sw.js site/manifest.webmanifest site/*.png site/assets app/src/main/assets/www/
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null || true
+          gradle --no-daemon assembleRelease assembleDebug
+          cp app/build/outputs/apk/release/app-release-unsigned.apk out/unsigned.apk
+          cp $ANDROID_HOME/build-tools/34.0.0/lib/apksigner.jar out/
+          $ANDROID_HOME/build-tools/34.0.0/aapt2 dump badging out/unsigned.apk | head -5 | tee out/bilgi.txt
+          sudo chmod 666 /dev/kvm || true
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash test.sh
+      - run: |
+          mv out /tmp/out; git checkout -q --orphan cikti; git rm -rfq --cached .; rm -rf site app .github; mkdir c; cp /tmp/out/* c/
+          git add c; git -c user.name=temsilpro -c user.email=temsilpro@users.noreply.github.com commit -qm cikti; git push -f origin cikti
